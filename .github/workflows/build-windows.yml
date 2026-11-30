@@ -40,7 +40,11 @@ jobs:
             -DPIRANHA_ENABLED=ON `
             -DCMAKE_POLICY_VERSION_MINIMUM=3.5 `
             "-DFLEX_EXECUTABLE=$flex" `
-            "-DBISON_EXECUTABLE=$bison"
+            "-DBISON_EXECUTABLE=$bison" `
+            "-DCMAKE_TOOLCHAIN_FILE=$env:VCPKG_INSTALLATION_ROOT/scripts/buildsystems/vcpkg.cmake" `
+            -DVCPKG_TARGET_TRIPLET=x64-windows-static `
+            -DBoost_USE_STATIC_LIBS=ON `
+            -DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded
 
       - name: Build exporter
         run: >
