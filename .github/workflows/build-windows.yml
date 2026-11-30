@@ -20,6 +20,11 @@ jobs:
       - name: Install Flex and Bison
         run: choco install winflexbison3 -y
 
+      - name: Install Boost
+        shell: pwsh
+        run: |
+          vcpkg install boost-filesystem:x64-windows-static
+
       - name: Configure CMake
         shell: pwsh
         run: |
