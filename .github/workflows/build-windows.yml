@@ -17,6 +17,18 @@ jobs:
         with:
           submodules: recursive
 
+      - name: Fix Piranha Boost compatibility
+        shell: pwsh
+        run: |
+          $file = "dependencies/submodules/piranha/src/path.cpp"
+
+          $content = Get-Content $file -Raw
+          $content = $content.Replace("is_complete()", "is_absolute()")
+
+          Set-Content -Path $file -Value $content -Encoding utf8
+
+          git -C dependencies/submodules/piranha diff
+
       - name: Install Flex and Bison
         run: choco install winflexbison3 -y
 
